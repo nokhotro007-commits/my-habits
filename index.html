@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Habits</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%231e3a8a'/><path d='M28 52 l14 14 l30 -32' stroke='white' stroke-width='10' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-left">
+      <div class="logo">✅</div>
+      <h1>My Habits</h1>
+    </div>
+    <button id="themeToggle" class="icon-btn" title="Toggle theme">🌙</button>
+  </header>
+
+  <!-- Navigation tabs -->
+  <nav class="tabs">
+    <button class="tab active" data-view="today">Today</button>
+    <button class="tab" data-view="calendar">Calendar</button>
+    <button class="tab" data-view="stats">Stats</button>
+    <button class="tab" data-view="missed">Missed</button>
+  </nav>
+
+  <!-- Main content -->
+  <main class="main">
+
+    <!-- TODAY VIEW -->
+    <section id="view-today" class="view active">
+      <div class="view-header">
+        <h2>Today</h2>
+        <p id="todayDate" class="muted"></p>
+      </div>
+
+      <form id="addHabitForm" class="add-form">
+        <input type="text" id="habitInput" placeholder="Add a new habit (e.g. Drink water)" maxlength="60" autocomplete="off" />
+        <button type="submit" class="btn-primary">Add</button>
+      </form>
+
+      <ul id="habitList" class="habit-list"></ul>
+      <p id="emptyHabits" class="empty-state hidden">No habits yet. Add one above! 👆</p>
+    </section>
+
+    <!-- CALENDAR VIEW -->
+    <section id="view-calendar" class="view">
+      <div class="view-header">
+        <h2>Calendar</h2>
+        <div class="year-nav">
+          <button id="prevYear" class="icon-btn">‹</button>
+          <span id="currentYear"></span>
+          <button id="nextYear" class="icon-btn">›</button>
+        </div>
+      </div>
+
+      <div id="monthsGrid" class="months-grid"></div>
+
+      <!-- Month detail (hidden until a month is clicked) -->
+      <div id="monthDetail" class="month-detail hidden">
+        <div class="month-detail-header">
+          <button id="backToMonths" class="btn-secondary">← Back</button>
+          <h3 id="monthDetailTitle"></h3>
+        </div>
+        <div id="monthDaysGrid" class="month-days-grid"></div>
+
+        <div class="legend">
+          <span><i class="dot done"></i> Done</span>
+          <span><i class="dot missed"></i> Missed</span>
+          <span><i class="dot none"></i> No data</span>
+          <span><i class="dot task"></i> Has tasks</span>
+          <span><i class="dot note"></i> Has note</span>
+        </div>
+
+        <!-- Day detail panel (hidden until a day is clicked) -->
+        <div id="dayDetail" class="day-detail hidden">
+          <div class="day-detail-header">
+            <h4 id="dayDetailTitle"></h4>
+            <button id="closeDayDetail" class="icon-btn" title="Close">✕</button>
+          </div>
+
+          <!-- Notes section -->
+          <div class="note-section">
+            <label class="note-label" for="dayNoteInput">📝 Note for this day</label>
+            <textarea id="dayNoteInput" rows="2" placeholder="Write a note about this day..." maxlength="300"></textarea>
+          </div>
+
+          <form id="addTaskForm" class="add-form">
+            <input type="text" id="taskInput" placeholder="Add a task or reminder..." maxlength="80" autocomplete="off" />
+            <button type="submit" class="btn-primary">Add</button>
+          </form>
+          <ul id="taskList" class="task-list"></ul>
+          <p id="emptyTasks" class="empty-state hidden">No tasks for this day yet.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS VIEW -->
+    <section id="view-stats" class="view">
+      <div class="view-header">
+        <h2>Stats</h2>
+        <p class="muted">Completion overview</p>
+      </div>
+
+      <div class="stats-cards">
+        <div class="stat-card">
+          <div class="stat-value" id="statHabits">0</div>
+          <div class="stat-label">Habits</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statTodayDone">0/0</div>
+          <div class="stat-label">Today done</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statStreak">0</div>
+          <div class="stat-label">Best streak 🔥</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statTotalDone">0</div>
+          <div class="stat-label">Total check-ins</div>
+        </div>
+      </div>
+
+      <h3 class="section-title">Last 7 days</h3>
+      <div id="weekChart" class="week-chart"></div>
+
+      <h3 class="section-title">Per-habit completion (last 30 days)</h3>
+      <div id="habitBars" class="habit-bars"></div>
+      <p id="emptyStats" class="empty-state hidden">Add habits and check them off to see stats! 📊</p>
+    </section>
+
+    <!-- MISSED VIEW -->
+    <section id="view-missed" class="view">
+      <div class="view-header">
+        <h2>Missed Days</h2>
+        <p class="muted">Days where at least one habit was not completed</p>
+      </div>
+      <ul id="missedList" class="missed-list"></ul>
+      <p id="emptyMissed" class="empty-state hidden">No missed days yet — keep it up! 🎉</p>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
